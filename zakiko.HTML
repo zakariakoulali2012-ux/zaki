@@ -1,0 +1,610 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>zakiko GAMES - Gaming Community & News</title>
+
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: Arial, sans-serif;
+    }
+
+    body {
+      background: #080b12;
+      color: white;
+    }
+
+    /* NAVBAR */
+    nav {
+      height: 70px;
+      background: #0d111b;
+      border-bottom: 1px solid #242a38;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 6%;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+
+    .logo {
+      font-size: 26px;
+      font-weight: bold;
+      color: #00ff88;
+    }
+
+    .logo span {
+      color: #7c4dff;
+    }
+
+    nav ul {
+      display: flex;
+      list-style: none;
+      gap: 30px;
+    }
+
+    nav a {
+      color: #ddd;
+      text-decoration: none;
+      transition: .3s;
+    }
+
+    nav a:hover {
+      color: #00ff88;
+    }
+
+    .login-btn {
+      background: #00ff88;
+      color: #07100b;
+      padding: 10px 18px;
+      border-radius: 8px;
+      font-weight: bold;
+      cursor: pointer;
+    }
+
+    /* HERO */
+    .hero {
+      min-height: 500px;
+      display: flex;
+      align-items: center;
+      padding: 70px 8%;
+      background:
+        linear-gradient(90deg, #080b12 15%, rgba(8,11,18,.7), rgba(8,11,18,.2)),
+        url("https://images.unsplash.com/photo-1542751371-adc38448a05e?auto=format&fit=crop&w=1600&q=80")
+        center/cover;
+    }
+
+    .hero-content {
+      max-width: 650px;
+    }
+
+    .hero h1 {
+      font-size: 60px;
+      margin-bottom: 20px;
+    }
+
+    .hero h1 span {
+      color: #00ff88;
+    }
+
+    .hero p {
+      color: #c5c5c5;
+      font-size: 18px;
+      line-height: 1.7;
+      margin-bottom: 30px;
+    }
+
+    .hero-btn {
+      display: inline-block;
+      padding: 14px 25px;
+      background: #7c4dff;
+      color: white;
+      text-decoration: none;
+      border-radius: 8px;
+      font-weight: bold;
+    }
+
+    /* SECTION */
+    section {
+      padding: 60px 8%;
+    }
+
+    .section-title {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 30px;
+    }
+
+    .section-title h2 {
+      font-size: 32px;
+    }
+
+    .section-title span {
+      color: #00ff88;
+    }
+
+    /* NEWS */
+    .news-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 25px;
+    }
+
+    .news-card {
+      background: #111621;
+      border: 1px solid #242a38;
+      border-radius: 12px;
+      overflow: hidden;
+      transition: .3s;
+    }
+
+    .news-card:hover {
+      transform: translateY(-7px);
+      border-color: #00ff88;
+    }
+
+    .news-card img {
+      width: 100%;
+      height: 190px;
+      object-fit: cover;
+    }
+
+    .news-content {
+      padding: 20px;
+    }
+
+    .category {
+      color: #00ff88;
+      font-size: 13px;
+      font-weight: bold;
+    }
+
+    .news-content h3 {
+      margin: 10px 0;
+      font-size: 21px;
+    }
+
+    .news-content p {
+      color: #aaa;
+      line-height: 1.5;
+    }
+
+    .read-more {
+      display: inline-block;
+      margin-top: 15px;
+      color: #7c4dff;
+      cursor: pointer;
+    }
+
+    /* COMMUNITY */
+    .community {
+      background: #0d111b;
+    }
+
+    .community-grid {
+      display: grid;
+      grid-template-columns: 2fr 1fr;
+      gap: 30px;
+    }
+
+    .forum {
+      background: #111621;
+      border-radius: 12px;
+      border: 1px solid #242a38;
+      overflow: hidden;
+    }
+
+    .forum-topic {
+      padding: 20px;
+      border-bottom: 1px solid #242a38;
+      display: flex;
+      justify-content: space-between;
+    }
+
+    .forum-topic h3 {
+      margin-bottom: 6px;
+    }
+
+    .forum-topic p {
+      color: #888;
+      font-size: 14px;
+    }
+
+    .replies {
+      color: #00ff88;
+    }
+
+    /* SIDEBAR */
+    .side-box {
+      background: #111621;
+      border: 1px solid #242a38;
+      border-radius: 12px;
+      padding: 25px;
+    }
+
+    .side-box h3 {
+      margin-bottom: 20px;
+    }
+
+    .member {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin: 15px 0;
+    }
+
+    .avatar {
+      width: 42px;
+      height: 42px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, #00ff88, #7c4dff);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: bold;
+    }
+
+    /* GAMES */
+    .games-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 20px;
+    }
+
+    .game {
+      background: #111621;
+      padding: 15px;
+      border-radius: 10px;
+      border: 1px solid #242a38;
+    }
+
+    .game img {
+      width: 100%;
+      height: 180px;
+      object-fit: cover;
+      border-radius: 8px;
+    }
+
+    .game h3 {
+      margin-top: 12px;
+    }
+
+    .online {
+      color: #00ff88;
+      font-size: 13px;
+      margin-top: 5px;
+    }
+
+    /* JOIN */
+    .join {
+      text-align: center;
+      background: linear-gradient(135deg, #111621, #17112b);
+      border-top: 1px solid #242a38;
+      border-bottom: 1px solid #242a38;
+    }
+
+    .join h2 {
+      font-size: 38px;
+      margin-bottom: 15px;
+    }
+
+    .join p {
+      color: #aaa;
+      margin-bottom: 25px;
+    }
+
+    .join button {
+      background: #00ff88;
+      border: none;
+      padding: 14px 30px;
+      border-radius: 8px;
+      font-weight: bold;
+      cursor: pointer;
+      font-size: 16px;
+    }
+
+    /* FOOTER */
+    footer {
+      padding: 30px 8%;
+      background: #07090e;
+      display: flex;
+      justify-content: space-between;
+      color: #777;
+    }
+
+    /* RESPONSIVE */
+    @media(max-width: 900px) {
+      .news-grid,
+      .games-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .community-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .hero h1 {
+        font-size: 42px;
+      }
+
+      nav ul {
+        display: none;
+      }
+    }
+
+    @media(max-width: 600px) {
+      .news-grid,
+      .games-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .hero {
+        padding: 50px 6%;
+      }
+
+      .hero h1 {
+        font-size: 36px;
+      }
+
+      footer {
+        flex-direction: column;
+        gap: 10px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- NAVIGATION -->
+  <nav>
+    <div class="logo">GAME<span>ZONE</span></div>
+
+    <ul>
+      <li><a href="#news">News</a></li>
+      <li><a href="#community">Community</a></li>
+      <li><a href="#games">Games</a></li>
+      <li><a href="#forums">Forums</a></li>
+    </ul>
+
+    <div class="login-btn" onclick="login()">Join Us</div>
+  </nav>
+
+  <!-- HERO -->
+  <header class="hero">
+    <div class="hero-content">
+      <h1>The Ultimate <span>Gaming</span> Community</h1>
+
+      <p>
+        Discover the latest gaming news, discuss your favorite games,
+        meet other players and stay connected with the gaming world.
+      </p>
+
+      <a href="#community" class="hero-btn">Explore Community</a>
+    </div>
+  </header>
+
+  <!-- NEWS -->
+  <section id="news">
+
+    <div class="section-title">
+      <h2>Latest <span>Gaming News</span></h2>
+      <span>View All →</span>
+    </div>
+
+    <div class="news-grid">
+
+      <article class="news-card">
+        <img src="https://images.unsplash.com/photo-1593305841991-05c297ba4575?auto=format&fit=crop&w=800&q=80">
+
+        <div class="news-content">
+          <div class="category">GAMING NEWS</div>
+          <h3>New Games Coming This Year</h3>
+          <p>
+            Check out the biggest upcoming releases and games
+            that players are waiting for.
+          </p>
+          <div class="read-more" onclick="readNews('New Games Coming This Year')">
+            Read Article →
+          </div>
+        </div>
+      </article>
+
+      <article class="news-card">
+        <img src="https://images.unsplash.com/photo-1550745165-9bc0b252726f?auto=format&fit=crop&w=800&q=80">
+
+        <div class="news-content">
+          <div class="category">ESPORTS</div>
+          <h3>The Biggest Esports Tournaments</h3>
+          <p>
+            Follow competitive gaming and discover the biggest
+            tournaments happening around the world.
+          </p>
+          <div class="read-more" onclick="readNews('Esports Tournaments')">
+            Read Article →
+          </div>
+        </div>
+      </article>
+
+      <article class="news-card">
+        <img src="https://images.unsplash.com/photo-1511512578047-dfb367046420?auto=format&fit=crop&w=800&q=80">
+
+        <div class="news-content">
+          <div class="category">UPDATES</div>
+          <h3>Major Game Updates</h3>
+          <p>
+            New updates, patches, events and features from
+            popular games.
+          </p>
+          <div class="read-more" onclick="readNews('Major Game Updates')">
+            Read Article →
+          </div>
+        </div>
+      </article>
+
+    </div>
+  </section>
+
+  <!-- COMMUNITY -->
+  <section class="community" id="community">
+
+    <div class="section-title">
+      <h2>Gaming <span>Community</span></h2>
+    </div>
+
+    <div class="community-grid">
+
+      <div class="forum">
+
+        <div class="forum-topic">
+          <div>
+            <h3>What game are you playing right now?</h3>
+            <p>Started by ShadowPlayer • 2 hours ago</p>
+          </div>
+          <div class="replies">42 replies</div>
+        </div>
+
+        <div class="forum-topic">
+          <div>
+            <h3>Best gaming PC under $1000?</h3>
+            <p>Started by TechGamer • 4 hours ago</p>
+          </div>
+          <div class="replies">28 replies</div>
+        </div>
+
+        <div class="forum-topic">
+          <div>
+            <h3>Looking for teammates</h3>
+            <p>Started by NinjaX • 6 hours ago</p>
+          </div>
+          <div class="replies">16 replies</div>
+        </div>
+
+        <div class="forum-topic">
+          <div>
+            <h3>Favorite game of all time?</h3>
+            <p>Started by GamerPro • Yesterday</p>
+          </div>
+          <div class="replies">105 replies</div>
+        </div>
+
+      </div>
+
+      <aside class="side-box">
+        <h3>Online Members</h3>
+
+        <div class="member">
+          <div class="avatar">N</div>
+          <div>
+            <strong>NinjaX</strong>
+            <p class="online">● Online</p>
+          </div>
+        </div>
+
+        <div class="member">
+          <div class="avatar">S</div>
+          <div>
+            <strong>ShadowPlayer</strong>
+            <p class="online">● Online</p>
+          </div>
+        </div>
+
+        <div class="member">
+          <div class="avatar">T</div>
+          <div>
+            <strong>TechGamer</strong>
+            <p class="online">● Online</p>
+          </div>
+        </div>
+
+        <div class="member">
+          <div class="avatar">G</div>
+          <div>
+            <strong>GamerPro</strong>
+            <p class="online">● Online</p>
+          </div>
+        </div>
+
+      </aside>
+
+    </div>
+  </section>
+
+  <!-- POPULAR GAMES -->
+  <section id="games">
+
+    <div class="section-title">
+      <h2>Popular <span>Games</span></h2>
+    </div>
+
+    <div class="games-grid">
+
+      <div class="game">
+        <img src="https://images.unsplash.com/photo-1542751110-97427bbecf20?auto=format&fit=crop&w=600&q=80">
+        <h3>Action Games</h3>
+        <p class="online">● 12.4K players online</p>
+      </div>
+
+      <div class="game">
+        <img src="https://images.unsplash.com/photo-1560253023-3ec5d502959f?auto=format&fit=crop&w=600&q=80">
+        <h3>RPG Games</h3>
+        <p class="online">● 8.7K players online</p>
+      </div>
+
+      <div class="game">
+        <img src="https://images.unsplash.com/photo-1603481546238-487240415921?auto=format&fit=crop&w=600&q=80">
+        <h3>FPS Games</h3>
+        <p class="online">● 15.2K players online</p>
+      </div>
+
+      <div class="game">
+        <img src="https://images.unsplash.com/photo-1552820728-8b83bb6b773f?auto=format&fit=crop&w=600&q=80">
+        <h3>Strategy Games</h3>
+        <p class="online">● 6.3K players online</p>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- JOIN -->
+  <section class="join" id="forums">
+    <h2>Join the Gaming Community</h2>
+
+    <p>
+      Talk about games, find teammates, share your achievements
+      and stay up to date with gaming news.
+    </p>
+
+    <button onclick="joinCommunity()">Create Account</button>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <div>© 2026 GameZone</div>
+    <div>Gaming • Community • News</div>
+  </footer>
+
+  <script>
+
+    function login() {
+      alert("Welcome to GameZone! Login system coming soon.");
+    }
+
+    function joinCommunity() {
+      alert("Account registration coming soon!");
+    }
+
+    function readNews(title) {
+      alert("Opening article: " + title);
+    }
+
+  </script>
+
+</body>
+</html>
